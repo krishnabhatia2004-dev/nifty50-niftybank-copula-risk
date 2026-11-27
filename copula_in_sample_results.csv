@@ -1,0 +1,5 @@
+Copula,Parameters,AIC,BIC,Kendall_tau,Lower_tail_dependence,Upper_tail_dependence
+Gaussian,rho=0.8165,-7096.201,-7089.427,0.6082,0.0,0.0
+Student-t,rho=0.8229; df=5.2371,-7433.789,-7420.241,0.6153,0.4648,0.4648
+Clayton,theta=3.255,-5640.25,-5633.476,0.6194,0.8082,0.0
+Gumbel,alpha=2.413,-6643.008,-6636.234,0.5856,0.0,0.6673

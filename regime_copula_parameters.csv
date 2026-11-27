@@ -1,0 +1,6 @@
+Copula,Parameter,Normal_regime,High_volatility_regime
+Gaussian,rho,0.7939,0.878
+Student-t,rho,0.8026,0.8788
+Student-t,df,5.0976,7.046
+Clayton,theta,2.949,4.489
+Gumbel,alpha,2.278,2.906

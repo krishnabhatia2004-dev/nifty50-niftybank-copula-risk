@@ -1,0 +1,5 @@
+Copula,MAE,MSE
+Gumbel,0.00219,5.33e-06
+Gaussian,0.002681,1.293e-05
+Student-t,0.004537,3.394e-05
+Clayton,0.011453,0.00018312

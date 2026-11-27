@@ -1,0 +1,5 @@
+Copula,Test_log_likelihood,Average_negative_log_likelihood
+Student-t,792.41,-0.6128461
+Gaussian,770.3593,-0.5957922
+Gumbel,719.5593,-0.5565037
+Clayton,669.1318,-0.5175034

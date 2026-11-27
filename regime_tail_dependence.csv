@@ -1,0 +1,9 @@
+Copula,Regime,Lower_tail_dependence,Upper_tail_dependence
+Gaussian,Normal,0.0,0.0
+Gaussian,High,0.0,0.0
+Student-t,Normal,0.4446,0.4446
+Student-t,High,0.4916,0.4916
+Clayton,Normal,0.7905,0.0
+Clayton,High,0.8569,0.0
+Gumbel,Normal,0.0,0.6444
+Gumbel,High,0.0,0.7306
