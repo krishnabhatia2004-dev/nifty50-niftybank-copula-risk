@@ -4,9 +4,9 @@
 
 ## Research report
 
-The full research report is available in both formats:
+The full research report is available below:
 
-- **[Read / download the research report (PDF)](main/copula research report.pdf)**
+-[Read the Full Research Report (PDF)]()
   
 
 ## Project overview
