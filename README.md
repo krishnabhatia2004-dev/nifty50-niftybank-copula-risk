@@ -6,7 +6,7 @@
 
 The full research report is available below:
 
--[Read the Full Research Report (PDF)]()
+-[Read the Full Research Report (PDF)](https://github.com/krishnabhatia2004-dev/nifty50-niftybank-copula-risk/blob/main/copula%20research%20report.pdf)
   
 
 ## Project overview
