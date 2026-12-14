@@ -6,8 +6,8 @@
 
 The full research report is available in both formats:
 
-- **[Read / download the research report (PDF)]()**
-- **[Download the editable research report (Word)](report/NIFTY50_NIFTYBank_Research_Report.docx)**
+- **[Read / download the research report (PDF)](nifty50-niftybank-copula-risk/blob/main/copula research report.pdf)**
+  
 
 ## Project overview
 
