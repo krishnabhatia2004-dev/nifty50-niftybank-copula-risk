@@ -1,71 +1,64 @@
 # Modelling Dependence and Joint Downside Risk Between NIFTY 50 and NIFTY Bank
 
-**An ARMA–eGARCH and Copula-Based Approach**
+**An ARMA–eGARCH and copula-based study of dependence, tail risk and volatility regimes**
+
+## Research report
+
+The full research report is available in both formats:
+
+- **[Read / download the research report (PDF)]()**
+- **[Download the editable research report (Word)](report/NIFTY50_NIFTYBank_Research_Report.docx)**
 
 ## Project overview
-This project studies the dependence and joint downside risk between the NIFTY 50 and NIFTY Bank indices. It combines separate time-series models for each index with copula models for their dependence.
 
-## Data
-- Period: 3 July 2000 to 3 July 2026 (common aligned price dates).
-- Common aligned price observations: 6,465.
-- Usable paired log-return observations: 6,464, from 2000-07-04 to 2026-07-03.
-- The analysis uses the aligned log-return columns in `data/processed/paired_log_returns.csv`.
-- The workbook also contains the original alignment and unmatched-date tabs.
+This project examines the dependence structure and joint downside risk of the NIFTY 50 and NIFTY Bank indices using historical observations from **3 July 2000 to 3 July 2026**.
 
-**Data note:** The workbook supplied for this project is included as a processed research input. Confirm the original market-data provider's redistribution terms before making the raw workbook public.
+The analysis goes beyond ordinary correlation. It first models the individual return and volatility dynamics of each index, then uses copulas to study how the two indices move together, including their behaviour in the tails of the distributions. It also compares dependence in normal- and high-volatility regimes and evaluates several financial risk measures.
 
-## Method
-1. Fit separate ARMA–eGARCH marginal models.
-2. Use skewed Student-t innovations for NIFTY 50 and Student-t innovations for NIFTY Bank.
-3. Transform standardized residuals to uniform PIT variables.
-4. Estimate Gaussian, Student-t, Clayton and Gumbel copulas.
-5. Compare in-sample information criteria and chronological out-of-sample predictive log-likelihood.
-6. Compare normal and simultaneous high-volatility regimes.
-7. Calculate marginal VaR/ES and conditional CoVaR/CoES measures.
+The aligned dataset contains **6,465 common price observations** and **6,464 paired log-return observations**.
 
-## Marginal specifications
-- NIFTY 50: ARMA(2,3) + eGARCH(2,1), skewed Student-t innovations.
-- NIFTY Bank: AR(2) + eGARCH(1,2), Student-t innovations.
+## Methodology
+
+The empirical workflow consists of the following stages:
+
+1. **Data preparation:** Align the two index price series on common dates and calculate logarithmic returns.
+2. **Preliminary analysis:** Examine descriptive statistics, serial dependence and ARCH effects.
+3. **Marginal modelling:** Fit an ARMA(2,3)–eGARCH(2,1) model with skewed Student-t innovations for NIFTY 50, and an AR(2)–eGARCH(1,2) model with Student-t innovations for NIFTY Bank.
+4. **PIT transformation:** Obtain standardised residuals from the fitted marginal models and transform them into uniform variables using the Probability Integral Transform.
+5. **Copula estimation:** Estimate and compare Gaussian, Student-t, Clayton and Gumbel copulas.
+6. **Model comparison:** Compare in-sample fit using AIC and BIC, and assess dependence using Kendall's tau and lower- and upper-tail dependence.
+7. **Out-of-sample evaluation:** Use a chronological 80:20 training/testing split and compare test log-likelihood and finite-threshold joint downside probability errors.
+8. **Volatility-regime analysis:** Compare copula parameters and downside behaviour across normal- and high-volatility observations.
+9. **Risk measurement:** Calculate Value at Risk (VaR), Expected Shortfall (ES), Conditional Value at Risk (CoVaR) and Conditional Expected Shortfall (CoES).
+
+## R and Python implementation
+
+**R was used for the principal econometric workflow**, including data preparation, marginal ARMA–eGARCH estimation, PIT construction, copula estimation, out-of-sample evaluation, volatility-regime analysis and risk-measure calculations.
+
+**Python was used specifically for the Student-t copula probability calculations.** The Python notebook evaluates bivariate Student-t probabilities for selected lower-tail thresholds, checks numerical stability by increasing the numerical integration / simulation evaluation budget, and compares the normal- and high-volatility Student-t copula parameter estimates. The Python implementation is supplementary to the main R workflow.
+
+The Python support files are in the `python/` directory. The original analysis notebook may also be included there when added to the repository.
 
 ## Main findings
-- The Student-t copula has the lowest working in-sample AIC and BIC among the four fitted families.
-- It also has the highest recorded out-of-sample copula log-likelihood (792.4100).
-- Gumbel has the lowest recorded out-of-sample MAE for the selected finite-threshold joint downside probabilities; therefore, the preferred model depends on the evaluation criterion.
-- Clayton has the largest asymptotic lower-tail dependence coefficient among the fitted copulas.
-- Estimated dependence and joint downside risk are higher in the simultaneous high-volatility regime.
-- CoES exceeds the corresponding CoVaR estimates, as expected for an expected-loss measure conditional on the joint distress event.
 
-## Repository structure
-```text
-.
-├── data/
-│   └── processed/
-│       ├── paired_log_returns.csv
-│       └── NIFTY50_NIFTYBANK_Aligned.xlsx
-├── results/
-│   └── tables/
-├── report/
-│   └── research_report.docx
-├── R/
-├── python/
-├── docs/
-├── README.md
-└── REPRODUCIBILITY_STATUS.md
+- The two indices exhibit strong positive dependence.
+- The Student-t copula has the lowest in-sample AIC and BIC and the highest out-of-sample test log-likelihood among the four fitted copulas.
+- The Clayton copula has the strongest estimated asymptotic lower-tail dependence.
+- The Gumbel copula produces the smallest MAE and MSE in the reported out-of-sample finite-threshold joint downside probability comparison.
+- Estimated dependence parameters and several tail-dependence measures are higher in the high-volatility regime.
+- The empirical frequency of joint downside observations at the 5% threshold is higher in the high-volatility regime.
+- VaR, ES, CoVaR and CoES estimates indicate substantially greater downside and conditional risk during high-volatility periods.
+
+These findings are criterion-specific: no single copula is best under every model-fit, tail-dependence and finite-threshold probability criterion.
+
+
 ```
 
-## Results files
-See `results/tables/` for the descriptive statistics, copula estimates, out-of-sample comparisons, regime results and risk measures.
 
-## Source code
-The `R/` and `python/` directories contain reconstructed scripts based on the documented methodology.
-They are explicitly labelled as reconstructed, not the original analysis scripts. The rolling
-out-of-sample forecast implementation still requires validation against the historical run.
+## Use of AI
 
-## Reproducibility status
-The original full R/Python source scripts were not present among the currently accessible project files when this repository package was assembled. The reported results are preserved in the accompanying tables, but the source pipeline must be added and run from a clean session before claiming full code-level reproducibility. Do not treat reconstructed scripts as the original analysis code.
+ChatGPT, powered by **GPT-6 (OpenAI)**, was used as an AI-assisted tool during model construction and preparation of the research materials. Assistance included discussing econometric methods, supporting code development and review, interpreting outputs, and organising the written report. The empirical specifications, calculations, source code, references and conclusions remain subject to verification by the project author.
 
-## Important interpretation
-The out-of-sample copula log-likelihood evaluates the copula density of the test PIT pairs using dependence parameters estimated on the training sample. The marginal ARMA–eGARCH parameters are held fixed while conditional forecasts are updated using information available through the previous observation.
+## Suggested citation
 
-## Citation
-If you use this project, cite the repository after its public release and include the data provider's citation requirements.
+*Modelling Dependence and Joint Downside Risk Between NIFTY 50 and NIFTY Bank: An ARMA–eGARCH and Copula-Based Approach.* Research report accompanying this repository.
